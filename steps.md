@@ -29,3 +29,7 @@
 15. **`static/js/app.js`** — Connect the frontend with FastAPI and display answers, citations, source routes, execution traces, and upload results dynamically.
 
 16. **`run.py`** — Create the final application entry point to start the FastAPI server.
+
+
+
+Note: befr running rag application need to run saple_inestion_kb file for preparing knowledgge base.
