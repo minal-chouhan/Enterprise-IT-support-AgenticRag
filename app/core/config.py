@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     pinecone_namespace: str = "company-it-kb"
 
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
-    groq_model: str = "gpt-4o-mini"
+    groq_model: str = "openai/gpt-oss-20b"
 
     top_k: int = 4
     max_retries: int = 1
