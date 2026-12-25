@@ -1,13 +1,27 @@
+
 from typing import List, Literal
 from typing_extensions import TypedDict
 from pydantic import BaseModel, Field
 from langchain_core.documents import Document
 
+
 class RouteDecision(BaseModel):
-    route: Literal["kb", "direct"] = Field(description="kb for IT/support questions; direct for greetings/simple chat")
+    route: Literal["kb", "direct"] = Field(
+        description=(
+            "kb for IT support questions; "
+            "direct for greetings and simple chat"
+        )
+    )
+
 
 class EvidenceGrade(BaseModel):
-    grade: Literal["good", "weak"] = Field(description="Whether evidence is sufficient to answer")
+    grade: Literal["good", "weak"] = Field(
+        description=(
+            "good if evidence is sufficient and relevant; "
+            "weak if evidence is insufficient or irrelevant"
+        )
+    )
+
 
 class AgentState(TypedDict):
     question: str
@@ -20,4 +34,4 @@ class AgentState(TypedDict):
     source_used: str
     retry_count: int
     trace: List[str]
-    citations: List[dict] 
+    citations: List[dict]
